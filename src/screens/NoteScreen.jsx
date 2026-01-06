@@ -1,30 +1,50 @@
 import { useState } from 'react';
 import React from 'react';
-import { View, Text, StyleSheet ,FlatList , TouchableOpacity ,Button} from 'react-native';
-
+import { View, Text, StyleSheet , TouchableOpacity } from 'react-native';
+import NoteList from '../components/NoteList';
+import AddNotemodal from '../components/AddNoteModal';
+import { add } from 'react-native/types_generated/Libraries/Animated/AnimatedExports';
 const NoteScreen = () => {
     const [notes , setNotes] = useState([
         {id:'1' , Text: 'Note one'},
         {id:'2' , Text: 'Note two'},
         {id:'3' , Text: 'Note three'},
     ])
+    const [modalVisible , setModalVisible] = useState(false);
+    const [newNote , setNewNote] = useState('');
+//Add new note
+const addNote = () => {
+  if (newNote.trim() === '') return;
+  
+  setNotes((prevNotes) => [
+    ...prevNotes,
+    { id: Date.now().toString(), Text: newNote},
+  ]);
+
+  setNewNote('');
+  setModalVisible(false);
+}
+
+
     return (
     <View style={styles.container}>
-      <FlatList
-      data={notes}
-      keyExtractor={(item)=> item.id}
-      renderItem={({item})=> (
-        <View style={styles.notesItem}>
-            <Text style={styles.noteText}>{item.Text}</Text>
-        </View>
-      )}
-      
-      />
+      <NoteList notes={notes}/>
 
-      <TouchableOpacity style={styles.addButton}>
+      <TouchableOpacity style={styles.addButton} onPress={() =>
+        setModalVisible(true)
+      }>
         <Text style={styles.addButtonText}>+ Add Notes</Text>
         
       </TouchableOpacity>
+      {/*modal*/}
+       <AddNotemodal
+       modalVisible={modalVisible}
+       setModalVisible={setModalVisible}
+       newNote={newNote}
+       setNewNote={setNewNote}
+       addNote={addNote}
+       />
+      
     </View>
   );
 };
@@ -35,17 +55,7 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: '#fff',},
   title: { fontSize: 24, fontWeight: 'bold', color: 'black' },
-  notesItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    backgroundColor: '#f5f5f5',
-    padding: 15,
-    borderRadius: 5,
-    marginVertical: 5,
-  },
-  noteText: {
-    fontSize: 18,
-  },
+
   addButton: {
     position: 'absolute',
     bottom: 20,
@@ -60,6 +70,8 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 18,
     fontWeight: 'bold',
-}}); 
+  },
+  
+}); 
 
 export default NoteScreen;
