@@ -1,0 +1,33 @@
+import React from 'react';
+import { View, Text, Button, StyleSheet , Image , TouchableOpacity} from 'react-native';
+import PostItImage from '../assets/images/post-it.png';
+
+
+const HomeScreen = ({ navigation }) => {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>My Notepad V2</Text>
+      <Image source= {PostItImage} style = {styles.image} />
+      <Text style={styles.title}>Welcome to notes App!</Text>
+      <Text style={styles.subtitle}>Capture your thoughts anytime,
+        anywhere
+      </Text>
+      <Button 
+        title="Create New Note" 
+        onPress={() => navigation.navigate('Note')} 
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center',
+    padding: 20 , backgroundColor: '#f8f9fa'},
+  image: {
+    width: 100 , height:100, marginBottom:20 , borderRadius:10 
+  },
+  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 10, color: 'black' },
+  subtitle: { fontSize: 16, color: 'gray', marginBottom: 20 }
+});
+
+export default HomeScreen;
