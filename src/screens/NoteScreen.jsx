@@ -1,17 +1,34 @@
-import { useState } from 'react';
+import { useState , useEffect } from 'react';
 import React from 'react';
 import { View, Text, StyleSheet , TouchableOpacity } from 'react-native';
 import NoteList from '../components/NoteList';
 import AddNotemodal from '../components/AddNoteModal';
 import { add } from 'react-native/types_generated/Libraries/Animated/AnimatedExports';
+import noteService from '../../services/noteServices';
 const NoteScreen = () => {
-    const [notes , setNotes] = useState([
-        {id:'1' , Text: 'Note one'},
-        {id:'2' , Text: 'Note two'},
-        {id:'3' , Text: 'Note three'},
-    ])
+    const [notes , setNotes] = useState([])
     const [modalVisible , setModalVisible] = useState(false);
     const [newNote , setNewNote] = useState('');
+    const [loading, setLoading] = useState(true); 
+    const [error , setErorr] = useState(null);
+
+    useEffect(() => {
+    fetchNotes();
+  }, []);
+
+  const fetchNotes = async () => {
+    setLoading(true);
+    const response = await noteService.getNotes();
+
+    if (response.error) {
+      setError(response.error);
+      Alert.alert('Error', response.error);
+    } else {
+      setNotes(response.data);
+      setError(null);
+    }
+    setLoading(false);
+  };
 //Add new note
 const addNote = () => {
   if (newNote.trim() === '') return;
